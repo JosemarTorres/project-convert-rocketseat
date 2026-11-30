@@ -31,8 +31,10 @@ form.onsubmit = (event) => {
       break
     case "GBP":
       convertCurrency(amount.value, GBP, "£")
+      break
     case "JPY":
       convertCurrency(amount.value, JPY, "¥")
+      break
   }
 }
 
