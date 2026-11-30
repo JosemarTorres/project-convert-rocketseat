@@ -45,9 +45,10 @@ function convertCurrency(amount, price, symbol){
 
     // calcula o resultado total.
     let total = amount * price
+    total = formatCurrencyBRL(total)
 
     // exibe o resultado total formatado. 
-    result.textContent = formatCurrencyBRL(total)
+    result.textContent = `${total}`
     
     // aplica a classe que exibe o footer. 
     footer.classList.add("show-result")
@@ -63,6 +64,7 @@ function convertCurrency(amount, price, symbol){
 
 // formata a moeda em real brasileiro.
 function formatCurrencyBRL(value){
+  // o valor é convertido para number para possibilitar o uso do "toLocaleString" que formata no padrão BRL(R$ 00,00).
   return Number(value).toLocaleString("pt-BR", {
     style: "currency",
     currency: "BRL",
